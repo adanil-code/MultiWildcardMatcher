@@ -1,0 +1,1035 @@
+Usage: WildCardMatcherTest.exe [options]
+Options:
+  --type=char|wchar|utf8|both|all                Character/encoding suites to run (default: all)
+  --simd=auto|scalar|sse41|avx2|avx512|neon|all  SIMD backend selection or full host sweep (default: auto)
+  --mode=all|correctness|perf                    Test phase selection (default: all)
+  --list-simd                                    Display host CPU, P-core topology, and SIMD backends
+  --help, -h                                     Show this help message
+
+Running WildcardNfa Test Suite.
+
+=========================================================================================
+                 CPU: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+                 SIMD: Active=Scalar | Requested=Scalar | HostBest=AVX-512
+=========================================================================================
+
+=========================================================================================
+                         WILDCARDNFA TEST SUITE
+=========================================================================================
+
+=========================================================================================
+--- Performance Tests (Throughput) ---
+=========================================================================================
+
+--- Perf Test: Small Pathological (wchar_t | Scalar) [10 Patterns | Text: 512 Units] ---
+     Evaluates throughput against a saturated set of short pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 32 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4549.76 MB/s |         4658950 |    0.2146 us
+     MatchFirst         |    4778.78 MB/s |         4893476 |    0.2044 us
+
+--- Perf Test: Medium Pathological (wchar_t | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Evaluates throughput against a saturated set of medium pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 302 States (5 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    5905.89 MB/s |          302382 |    3.3071 us
+     MatchFirst         |    5921.36 MB/s |          303173 |    3.2984 us
+
+--- Perf Test: Large Pathological (wchar_t | Scalar) [1000 Patterns | Text: 102400 Units] ---
+     Evaluates throughput against a saturated set of long pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 3002 States (47 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    5994.53 MB/s |           30692 |   32.5818 us
+     MatchFirst         |    5998.76 MB/s |           30714 |   32.5588 us
+
+--- Perf Test: Negative Mismatch (wchar_t | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Tests engine behavior when no patterns match the target string.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 302 States (5 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    9773.77 MB/s |          500417 |    1.9983 us
+     MatchFirst         |    9805.07 MB/s |          502020 |    1.9920 us
+
+--- Perf Test: Realistic Paths (wchar_t | Scalar) [10 Patterns | Text: 56 Units] ---
+     Benchmarks against a small set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 103 States (2 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     777.29 MB/s |         7277252 |    0.1374 us
+     MatchFirst         |     754.61 MB/s |         7064864 |    0.1415 us
+
+--- Perf Test: Realistic Paths (wchar_t | Scalar) [100 Patterns | Text: 56 Units] ---
+     Benchmarks against a medium set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 726 States (12 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     764.87 MB/s |         7160931 |    0.1396 us
+     MatchFirst         |     760.30 MB/s |         7118148 |    0.1405 us
+
+--- Perf Test: Realistic Paths (wchar_t | Scalar) [1000 Patterns | Text: 56 Units] ---
+     Benchmarks against a massive set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 6981 States (110 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     538.44 MB/s |         5041041 |    0.1984 us
+     MatchFirst         |     541.96 MB/s |         5074003 |    0.1971 us
+     MatchAll+Scratch   |     541.62 MB/s |         5070766 |    0.1972 us
+     MatchFirst+Scratch |     550.90 MB/s |         5157689 |    0.1939 us
+
+--- Perf Test: Realistic Paths (wchar_t | Scalar) [10000 Patterns | Text: 56 Units] ---
+     Benchmarks against a massive set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 69531 States (1087 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     537.67 MB/s |         5033857 |    0.1987 us
+     MatchFirst         |     545.43 MB/s |         5106506 |    0.1958 us
+     MatchAll+Scratch   |     525.16 MB/s |         4916718 |    0.2034 us
+     MatchFirst+Scratch |     552.15 MB/s |         5169362 |    0.1934 us
+
+--- Perf Test: Negative Paths (wchar_t | Scalar) [1000 Patterns | Text: 59 Units] ---
+     Tests engine behavior when no paths match the target.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 6981 States (110 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2885.43 MB/s |        25640657 |    0.0390 us
+     MatchFirst         |    2900.74 MB/s |        25776688 |    0.0388 us
+     MatchAll+Scratch   |    3092.60 MB/s |        27481573 |    0.0364 us
+     MatchFirst+Scratch |    3087.15 MB/s |        27433175 |    0.0365 us
+
+--- Perf Test: Meaningful Text (wchar_t | Scalar) [100 Patterns | Text: 1024 Units] ---
+     Simulates 1KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4132.45 MB/s |         2115816 |    0.4726 us
+     MatchFirst         | N/A (EarlyExit) |         8155341 |    0.1226 us
+
+--- Perf Test: Meaningful Text (wchar_t | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Simulates 10KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    5839.90 MB/s |          299003 |    3.3445 us
+     MatchFirst         | N/A (EarlyExit) |         8140247 |    0.1228 us
+
+--- Perf Test: Meaningful Text (wchar_t | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    6012.31 MB/s |           30783 |   32.4854 us
+     MatchFirst         | N/A (EarlyExit) |         8138186 |    0.1229 us
+
+--- Perf Test: Meaningful Negative (wchar_t | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Tests mismatch behavior on 100KB real-world prose context.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 217 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    7185.95 MB/s |           36792 |   27.1798 us
+     MatchFirst         |    7185.75 MB/s |           36791 |   27.1805 us
+
+--- Perf Test: Case-Sensitive Prose (wchar_t | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB prose utilizing raw character evaluations.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    6094.86 MB/s |           31206 |   32.0454 us
+     MatchFirst         | N/A (EarlyExit) |         8530922 |    0.1172 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [10 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3739.77 MB/s |        15318099 |    0.0653 us
+     MatchFirst         |    3765.64 MB/s |        15424068 |    0.0648 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [100 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3371.19 MB/s |        13808375 |    0.0724 us
+     MatchFirst         |    3373.68 MB/s |        13818575 |    0.0724 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [1000 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 3400 States (54 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2940.55 MB/s |        12044492 |    0.0830 us
+     MatchFirst         |    2913.43 MB/s |        11933408 |    0.0838 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [10000 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30650 States (479 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2483.07 MB/s |        10170663 |    0.0983 us
+     MatchFirst         |    2514.48 MB/s |        10299299 |    0.0971 us
+     MatchAll+Scratch   |    2561.72 MB/s |        10492788 |    0.0953 us
+     MatchFirst+Scratch |    2596.72 MB/s |        10636176 |    0.0940 us
+
+--- Perf Test: Exact String [Path C] (wchar_t | Scalar) [10025 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with depth-1 '?' guards forcing uncompressed Path C.
+     Pattern Type: Exact Literal + Depth-1 '?' (Path C)
+     Compiled NFA: 1271050 States (19861 Words | Path C)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     282.06 MB/s |         1155312 |    0.8656 us
+     MatchFirst         |     278.15 MB/s |         1139308 |    0.8777 us
+     MatchAll+Scratch   |     280.52 MB/s |         1149003 |    0.8703 us
+     MatchFirst+Scratch |     279.42 MB/s |         1144498 |    0.8737 us
+
+--- Perf Test: Exact String Negative (wchar_t | Scalar) [100 Patterns | Text: 128 Units] ---
+     Tests mismatch behavior on 128-char exact string context.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3535.37 MB/s |        14480888 |    0.0691 us
+     MatchFirst         |    3533.33 MB/s |        14472510 |    0.0691 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [10 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4741.04 MB/s |         9709659 |    0.1030 us
+     MatchFirst         |    4770.80 MB/s |         9770591 |    0.1023 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [100 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4241.98 MB/s |         8687580 |    0.1151 us
+     MatchFirst         |    4276.22 MB/s |         8757709 |    0.1142 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [1000 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 3400 States (54 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3871.58 MB/s |         7928991 |    0.1261 us
+     MatchFirst         |    3872.52 MB/s |         7930929 |    0.1261 us
+
+--- Perf Test: Exact String (wchar_t | Scalar) [10000 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30650 States (479 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3526.25 MB/s |         7221764 |    0.1385 us
+     MatchFirst         |    3551.56 MB/s |         7273594 |    0.1375 us
+     MatchAll+Scratch   |    3381.53 MB/s |         6925376 |    0.1444 us
+     MatchFirst+Scratch |    3581.00 MB/s |         7333895 |    0.1364 us
+
+--- Perf Test: Exact String Negative (wchar_t | Scalar) [100 Patterns | Text: 256 Units] ---
+     Tests mismatch behavior on 256-char exact string context.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4506.75 MB/s |         9229830 |    0.1083 us
+     MatchFirst         |    4509.16 MB/s |         9234759 |    0.1083 us
+
+--- Perf Test: Cold Corpus Paths [1T] (wchar_t | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus across all 1,000 path rules with mixed hits and near-misses.
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 6981 States (110 Words | Path B)
+     Corpus       : 524288 Entries (63 MB) | Avg Entry: 62.9 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     412.54 MB/s |         3437784 |    0.2909 us
+     MatchFirst         |     408.94 MB/s |         3407814 |    0.2934 us
+     MatchAll+Scratch   |     417.26 MB/s |         3477125 |    0.2876 us
+     MatchFirst+Scratch |     418.02 MB/s |         3483495 |    0.2871 us
+
+--- Perf Test: Cold Corpus Paths [1T] (wchar_t | Scalar) [10000 Patterns] ---
+     Shuffled >LLC corpus across all 10,000 path rules stressing NFA table residency.
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 69531 States (1087 Words | Path B)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 63.9 Units
+     Execution    : 1 Thread | Hit Ratio: 12.6%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     361.46 MB/s |         2964804 |    0.3373 us
+     MatchFirst         |     364.75 MB/s |         2991775 |    0.3342 us
+     MatchAll+Scratch   |     375.00 MB/s |         3075842 |    0.3251 us
+     MatchFirst+Scratch |     374.07 MB/s |         3068278 |    0.3259 us
+
+--- Perf Test: Cold Corpus Paths [MT] (wchar_t | Scalar) [10000 Patterns] ---
+     Multi-threaded >LLC corpus scaling across physical P-cores (10,000 path rules).
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 69531 States (1087 Words | Path B)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 63.9 Units
+     Execution    : 4 Threads | Hit Ratio: 12.6%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1285.33 MB/s |        10542686 |    0.3794 us
+     MatchFirst         |    1158.01 MB/s |         9498368 |    0.4211 us
+     MatchAll+Scratch   |     999.24 MB/s |         8196083 |    0.4880 us
+     MatchFirst+Scratch |     989.96 MB/s |         8120012 |    0.4926 us
+
+--- Perf Test: Cold Corpus Pathological [1T] (wchar_t | Scalar) [100 Patterns] ---
+     Shuffled >LLC corpus with dense A<digits>C decoys forcing deep NFA state traversal.
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 302 States (5 Words | Path A-16)
+     Corpus       : 65536 Entries (64 MB) | Avg Entry: 512.5 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1207.33 MB/s |         1235140 |    0.8096 us
+     MatchFirst         | N/A (EarlyExit) |         1239955 |    0.8065 us
+
+--- Perf Test: Cold Corpus Pathological [1T] (wchar_t | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus stressing 1,000 wildcard rules and multi-word active bitmasks.
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 3002 States (47 Words | Path A-64)
+     Corpus       : 16384 Entries (63 MB) | Avg Entry: 2040.7 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1215.41 MB/s |          312245 |    3.2026 us
+     MatchFirst         | N/A (EarlyExit) |          312535 |    3.1996 us
+
+--- Perf Test: Cold Corpus Pathological [MT] (wchar_t | Scalar) [1000 Patterns] ---
+     Multi-threaded >LLC pathological scaling across physical P-cores (1,000 rules).
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 3002 States (47 Words | Path A-64)
+     Corpus       : 16384 Entries (63 MB) | Avg Entry: 2040.7 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3407.20 MB/s |          875357 |    4.5696 us
+     MatchFirst         | N/A (EarlyExit) |          871418 |    4.5902 us
+
+--- Perf Test: Cold Corpus Exact [1T] (wchar_t | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus over 1,000 distinct 128-unit literals with varied misses.
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 3400 States (54 Words | Path A-64)
+     Corpus       : 262144 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.4%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1226.11 MB/s |         5022146 |    0.1991 us
+     MatchFirst         |    1242.42 MB/s |         5088956 |    0.1965 us
+
+--- Perf Test: Cold Corpus Exact [1T] (wchar_t | Scalar) [10000 Patterns] ---
+     Shuffled >LLC corpus over 10,000 distinct 128-unit literals with varied misses.
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 30650 States (479 Words | Path B)
+     Corpus       : 262144 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     948.50 MB/s |         3885065 |    0.2574 us
+     MatchFirst         |     954.36 MB/s |         3909062 |    0.2558 us
+     MatchAll+Scratch   |     976.38 MB/s |         3999254 |    0.2500 us
+     MatchFirst+Scratch |     990.22 MB/s |         4055943 |    0.2466 us
+
+--- Perf Test: Cold Corpus Exact [MT] (wchar_t | Scalar) [10000 Patterns] ---
+     Multi-threaded >LLC Radix scaling across physical P-cores (10,000 distinct literals).
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 30650 States (479 Words | Path B)
+     Corpus       : 262144 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2865.94 MB/s |        11738909 |    0.3407 us
+     MatchFirst         |    2729.32 MB/s |        11179294 |    0.3578 us
+     MatchAll+Scratch   |    2757.54 MB/s |        11294896 |    0.3541 us
+     MatchFirst+Scratch |    2812.87 MB/s |        11521529 |    0.3472 us
+
+--- Perf Test: Cold Corpus Path C [1T] (wchar_t | Scalar) [10025 Patterns] ---
+     Shuffled >LLC corpus over 10,000 literals + depth-1 '?' guards stressing Path C.
+     Pattern Type : Exact Literal + Depth-1 '?' (Cold, Path C)
+     Compiled NFA : 1271050 States (19861 Words | Path C)
+     Corpus       : 262144 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     212.39 MB/s |          869959 |    1.1495 us
+     MatchFirst         |     212.59 MB/s |          870763 |    1.1484 us
+     MatchAll+Scratch   |     214.19 MB/s |          877341 |    1.1398 us
+     MatchFirst+Scratch |     213.55 MB/s |          874713 |    1.1432 us
+
+--- Perf Test: Cold Corpus Path C [MT] (wchar_t | Scalar) [10025 Patterns] ---
+     Multi-threaded >LLC Path C scaling across physical P-cores (uncompressed).
+     Pattern Type : Exact Literal + Depth-1 '?' (Cold, Path C)
+     Compiled NFA : 1271050 States (19861 Words | Path C)
+     Corpus       : 262144 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     620.34 MB/s |         2540915 |    1.5742 us
+     MatchFirst         |     606.81 MB/s |         2485508 |    1.6093 us
+     MatchAll+Scratch   |     609.06 MB/s |         2494719 |    1.6034 us
+     MatchFirst+Scratch |     603.02 MB/s |         2469954 |    1.6195 us
+
+--- Perf Test: Small Pathological (char | Scalar) [10 Patterns | Text: 512 Units] ---
+     Evaluates throughput against a saturated set of short pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 32 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2801.32 MB/s |         5737105 |    0.1743 us
+     MatchFirst         |    2991.85 MB/s |         6127301 |    0.1632 us
+
+--- Perf Test: Medium Pathological (char | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Evaluates throughput against a saturated set of medium pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 302 States (5 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4276.84 MB/s |          437949 |    2.2834 us
+     MatchFirst         |    4345.53 MB/s |          444982 |    2.2473 us
+
+--- Perf Test: Large Pathological (char | Scalar) [1000 Patterns | Text: 102400 Units] ---
+     Evaluates throughput against a saturated set of long pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 3002 States (47 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4235.78 MB/s |           43374 |   23.0551 us
+     MatchFirst         |    4402.58 MB/s |           45082 |   22.1816 us
+
+--- Perf Test: Negative Mismatch (char | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Tests engine behavior when no patterns match the target string.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 302 States (5 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |   10289.40 MB/s |         1053635 |    0.9491 us
+     MatchFirst         |   10221.49 MB/s |         1046681 |    0.9554 us
+
+--- Perf Test: Realistic Paths (char | Scalar) [10 Patterns | Text: 56 Units] ---
+     Benchmarks against a small set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 122 States (2 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     388.97 MB/s |         7283368 |    0.1373 us
+     MatchFirst         |     389.80 MB/s |         7298868 |    0.1370 us
+
+--- Perf Test: Realistic Paths (char | Scalar) [100 Patterns | Text: 56 Units] ---
+     Benchmarks against a medium set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 865 States (14 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     355.01 MB/s |         6647379 |    0.1504 us
+     MatchFirst         |     364.50 MB/s |         6825100 |    0.1465 us
+
+--- Perf Test: Realistic Paths (char | Scalar) [1000 Patterns | Text: 56 Units] ---
+     Benchmarks against a massive set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 8335 States (131 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     250.92 MB/s |         4698290 |    0.2128 us
+     MatchFirst         |     249.28 MB/s |         4667733 |    0.2142 us
+     MatchAll+Scratch   |     249.81 MB/s |         4677655 |    0.2138 us
+     MatchFirst+Scratch |     243.28 MB/s |         4555365 |    0.2195 us
+
+--- Perf Test: Realistic Paths (char | Scalar) [10000 Patterns | Text: 56 Units] ---
+     Benchmarks against a massive set of typical kernel file paths.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 83035 States (1298 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     247.15 MB/s |         4627842 |    0.2161 us
+     MatchFirst         |     244.48 MB/s |         4577737 |    0.2184 us
+     MatchAll+Scratch   |     246.66 MB/s |         4618559 |    0.2165 us
+     MatchFirst+Scratch |     179.06 MB/s |         3352737 |    0.2983 us
+
+--- Perf Test: Negative Paths (char | Scalar) [1000 Patterns | Text: 59 Units] ---
+     Tests engine behavior when no paths match the target.
+     Pattern Type: File Paths (\Device\...)
+     Compiled NFA: 8335 States (131 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     907.53 MB/s |        16128972 |    0.0620 us
+     MatchFirst         |    1035.75 MB/s |        18407866 |    0.0543 us
+     MatchAll+Scratch   |    1233.05 MB/s |        21914420 |    0.0456 us
+     MatchFirst+Scratch |    1581.16 MB/s |        28101168 |    0.0356 us
+
+--- Perf Test: Meaningful Text (char | Scalar) [100 Patterns | Text: 1024 Units] ---
+     Simulates 1KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2045.38 MB/s |         2094465 |    0.4774 us
+     MatchFirst         | N/A (EarlyExit) |         9533049 |    0.1049 us
+
+--- Perf Test: Meaningful Text (char | Scalar) [100 Patterns | Text: 10240 Units] ---
+     Simulates 10KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2966.21 MB/s |          303740 |    3.2923 us
+     MatchFirst         | N/A (EarlyExit) |         9653021 |    0.1036 us
+
+--- Perf Test: Meaningful Text (char | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB real-world prose with multi-wildcard boundaries.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3081.80 MB/s |           31558 |   31.6881 us
+     MatchFirst         | N/A (EarlyExit) |         9708344 |    0.1030 us
+
+--- Perf Test: Meaningful Negative (char | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Tests mismatch behavior on 100KB real-world prose context.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 217 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    8371.48 MB/s |           85724 |   11.6653 us
+     MatchFirst         |    8370.52 MB/s |           85714 |   11.6667 us
+
+--- Perf Test: Case-Sensitive Prose (char | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB prose utilizing raw character evaluations.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3110.51 MB/s |           31852 |   31.3956 us
+     MatchFirst         | N/A (EarlyExit) |         9918308 |    0.1008 us
+
+--- Perf Test: Exact String (char | Scalar) [10 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2461.79 MB/s |        20166986 |    0.0496 us
+     MatchFirst         |    2505.69 MB/s |        20526575 |    0.0487 us
+
+--- Perf Test: Exact String (char | Scalar) [100 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2353.88 MB/s |        19282999 |    0.0519 us
+     MatchFirst         |    2092.34 MB/s |        17140430 |    0.0583 us
+
+--- Perf Test: Exact String (char | Scalar) [1000 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 3400 States (54 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1942.95 MB/s |        15916681 |    0.0628 us
+     MatchFirst         |    1993.90 MB/s |        16334019 |    0.0612 us
+
+--- Perf Test: Exact String (char | Scalar) [10000 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30650 States (479 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1447.19 MB/s |        11855394 |    0.0843 us
+     MatchFirst         |    1444.89 MB/s |        11836554 |    0.0845 us
+     MatchAll+Scratch   |    1463.91 MB/s |        11992313 |    0.0834 us
+     MatchFirst+Scratch |    1497.76 MB/s |        12269659 |    0.0815 us
+
+--- Perf Test: Exact String [Path C] (char | Scalar) [10025 Patterns | Text: 128 Units] ---
+     Simulates 128-char text with depth-1 '?' guards forcing uncompressed Path C.
+     Pattern Type: Exact Literal + Depth-1 '?' (Path C)
+     Compiled NFA: 1271050 States (19861 Words | Path C)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     114.28 MB/s |          936175 |    1.0682 us
+     MatchFirst         |     129.32 MB/s |         1059389 |    0.9439 us
+     MatchAll+Scratch   |     131.09 MB/s |         1073862 |    0.9312 us
+     MatchFirst+Scratch |     131.56 MB/s |         1077780 |    0.9278 us
+
+--- Perf Test: Exact String Negative (char | Scalar) [100 Patterns | Text: 128 Units] ---
+     Tests mismatch behavior on 128-char exact string context.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2249.14 MB/s |        18424982 |    0.0543 us
+     MatchFirst         |    2237.93 MB/s |        18333118 |    0.0545 us
+
+--- Perf Test: Exact String (char | Scalar) [10 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3437.76 MB/s |        14081076 |    0.0710 us
+     MatchFirst         |    3435.10 MB/s |        14070174 |    0.0711 us
+
+--- Perf Test: Exact String (char | Scalar) [100 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3077.52 MB/s |        12605536 |    0.0793 us
+     MatchFirst         |    3038.27 MB/s |        12444758 |    0.0804 us
+
+--- Perf Test: Exact String (char | Scalar) [1000 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 3400 States (54 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2699.39 MB/s |        11056711 |    0.0904 us
+     MatchFirst         |    2698.65 MB/s |        11053672 |    0.0905 us
+
+--- Perf Test: Exact String (char | Scalar) [10000 Patterns | Text: 256 Units] ---
+     Simulates 256-char text with exact string matching.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30650 States (479 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2230.06 MB/s |         9134316 |    0.1095 us
+     MatchFirst         |    2312.09 MB/s |         9470326 |    0.1056 us
+     MatchAll+Scratch   |    2340.57 MB/s |         9586957 |    0.1043 us
+     MatchFirst+Scratch |    2350.10 MB/s |         9626016 |    0.1039 us
+
+--- Perf Test: Exact String Negative (char | Scalar) [100 Patterns | Text: 256 Units] ---
+     Tests mismatch behavior on 256-char exact string context.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 325 States (6 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3261.39 MB/s |        13358664 |    0.0749 us
+     MatchFirst         |    3198.06 MB/s |        13099273 |    0.0763 us
+
+--- Perf Test: Cold Corpus Paths [1T] (char | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus across all 1,000 path rules with mixed hits and near-misses.
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 8335 States (131 Words | Path B)
+     Corpus       : 1048576 Entries (63 MB) | Avg Entry: 62.9 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     198.11 MB/s |         3301680 |    0.3029 us
+     MatchFirst         |     197.52 MB/s |         3291781 |    0.3038 us
+     MatchAll+Scratch   |     199.19 MB/s |         3319618 |    0.3012 us
+     MatchFirst+Scratch |     199.21 MB/s |         3320004 |    0.3012 us
+
+--- Perf Test: Cold Corpus Paths [1T] (char | Scalar) [10000 Patterns] ---
+     Shuffled >LLC corpus across all 10,000 path rules stressing NFA table residency.
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 83035 States (1298 Words | Path B)
+     Corpus       : 1048576 Entries (64 MB) | Avg Entry: 63.9 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     181.59 MB/s |         2978716 |    0.3357 us
+     MatchFirst         |     182.31 MB/s |         2990640 |    0.3344 us
+     MatchAll+Scratch   |     182.80 MB/s |         2998547 |    0.3335 us
+     MatchFirst+Scratch |     175.86 MB/s |         2884740 |    0.3467 us
+
+--- Perf Test: Cold Corpus Paths [MT] (char | Scalar) [10000 Patterns] ---
+     Multi-threaded >LLC corpus scaling across physical P-cores (10,000 path rules).
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 83035 States (1298 Words | Path B)
+     Corpus       : 1048576 Entries (64 MB) | Avg Entry: 63.9 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     659.91 MB/s |        10824764 |    0.3695 us
+     MatchFirst         |     595.17 MB/s |         9762832 |    0.4097 us
+     MatchAll+Scratch   |     513.57 MB/s |         8424411 |    0.4748 us
+     MatchFirst+Scratch |     521.52 MB/s |         8554727 |    0.4676 us
+
+--- Perf Test: Cold Corpus Pathological [1T] (char | Scalar) [100 Patterns] ---
+     Shuffled >LLC corpus with dense A<digits>C decoys forcing deep NFA state traversal.
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 302 States (5 Words | Path A-16)
+     Corpus       : 131072 Entries (64 MB) | Avg Entry: 512.7 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     677.14 MB/s |         1385043 |    0.7220 us
+     MatchFirst         | N/A (EarlyExit) |         1400478 |    0.7140 us
+
+--- Perf Test: Cold Corpus Pathological [1T] (char | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus stressing 1,000 wildcard rules and multi-word active bitmasks.
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 3002 States (47 Words | Path A-64)
+     Corpus       : 32768 Entries (63 MB) | Avg Entry: 2043.5 Units
+     Execution    : 1 Thread | Hit Ratio: 12.7%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     679.42 MB/s |          348634 |    2.8683 us
+     MatchFirst         | N/A (EarlyExit) |          346032 |    2.8899 us
+
+--- Perf Test: Cold Corpus Pathological [MT] (char | Scalar) [1000 Patterns] ---
+     Multi-threaded >LLC pathological scaling across physical P-cores (1,000 rules).
+     Pattern Type : Pathological (*A%dB*) + Near-Miss Decoys
+     Compiled NFA : 3002 States (47 Words | Path A-64)
+     Corpus       : 32768 Entries (63 MB) | Avg Entry: 2043.5 Units
+     Execution    : 4 Threads | Hit Ratio: 12.7%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2061.99 MB/s |         1058067 |    3.7805 us
+     MatchFirst         | N/A (EarlyExit) |          972731 |    4.1121 us
+
+--- Perf Test: Cold Corpus Exact [1T] (char | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus over 1,000 distinct 128-unit literals with varied misses.
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 3400 States (54 Words | Path A-64)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     639.85 MB/s |         5241618 |    0.1908 us
+     MatchFirst         |     669.37 MB/s |         5483506 |    0.1824 us
+
+--- Perf Test: Cold Corpus Exact [1T] (char | Scalar) [10000 Patterns] ---
+     Shuffled >LLC corpus over 10,000 distinct 128-unit literals with varied misses.
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 30650 States (479 Words | Path B)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     517.66 MB/s |         4240674 |    0.2358 us
+     MatchFirst         |     525.48 MB/s |         4304700 |    0.2323 us
+     MatchAll+Scratch   |     538.37 MB/s |         4410320 |    0.2267 us
+     MatchFirst+Scratch |     554.41 MB/s |         4541724 |    0.2202 us
+
+--- Perf Test: Cold Corpus Exact [MT] (char | Scalar) [10000 Patterns] ---
+     Multi-threaded >LLC Radix scaling across physical P-cores (10,000 distinct literals).
+     Pattern Type : Exact Literal (Distinct, Cold, Radix)
+     Compiled NFA : 30650 States (479 Words | Path B)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1802.15 MB/s |        14763216 |    0.2709 us
+     MatchFirst         |    1817.74 MB/s |        14890945 |    0.2686 us
+     MatchAll+Scratch   |    1581.61 MB/s |        12956543 |    0.3087 us
+     MatchFirst+Scratch |    1552.49 MB/s |        12717975 |    0.3145 us
+
+--- Perf Test: Cold Corpus Path C [1T] (char | Scalar) [10025 Patterns] ---
+     Shuffled >LLC corpus over 10,000 literals + depth-1 '?' guards stressing Path C.
+     Pattern Type : Exact Literal + Depth-1 '?' (Cold, Path C)
+     Compiled NFA : 1271050 States (19861 Words | Path C)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     106.47 MB/s |          872206 |    1.1465 us
+     MatchFirst         |     108.91 MB/s |          892180 |    1.1209 us
+     MatchAll+Scratch   |     107.11 MB/s |          877423 |    1.1397 us
+     MatchFirst+Scratch |     107.31 MB/s |          879075 |    1.1376 us
+
+--- Perf Test: Cold Corpus Path C [MT] (char | Scalar) [10025 Patterns] ---
+     Multi-threaded >LLC Path C scaling across physical P-cores (uncompressed).
+     Pattern Type : Exact Literal + Depth-1 '?' (Cold, Path C)
+     Compiled NFA : 1271050 States (19861 Words | Path C)
+     Corpus       : 524288 Entries (64 MB) | Avg Entry: 128.0 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     343.65 MB/s |         2815206 |    1.4209 us
+     MatchFirst         |     305.45 MB/s |         2502258 |    1.5986 us
+     MatchAll+Scratch   |     311.11 MB/s |         2548590 |    1.5695 us
+     MatchFirst+Scratch |     310.54 MB/s |         2543955 |    1.5724 us
+
+--- Perf Test: Small Pathological (utf8 | Scalar) [10 Patterns | Text: 512 Units] ---
+     Evaluates UTF-8 pure-ASCII parity against short pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 32 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2695.68 MB/s |         5520749 |    0.1811 us
+     MatchFirst         |    3111.49 MB/s |         6372337 |    0.1569 us
+
+--- Perf Test: Large Pathological (utf8 | Scalar) [1000 Patterns | Text: 102400 Units] ---
+     Evaluates UTF-8 pure-ASCII streaming parity on long pathological wildcard rules.
+     Pattern Type: Pathological (*A%dB*)
+     Compiled NFA: 3002 States (47 Words | Path A-64)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    4215.19 MB/s |           43163 |   23.1677 us
+     MatchFirst         |    4345.01 MB/s |           44493 |   22.4755 us
+
+--- Perf Test: Meaningful Text (utf8 | Scalar) [100 Patterns | Text: 1024 Units] ---
+     Simulates 1KB real-world ASCII prose under UTF-8 case-folding.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1669.85 MB/s |         1709923 |    0.5848 us
+     MatchFirst         | N/A (EarlyExit) |         8843897 |    0.1131 us
+
+--- Perf Test: Meaningful Text (utf8 | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB real-world ASCII prose under UTF-8 case-folding.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2096.84 MB/s |           21472 |   46.5730 us
+     MatchFirst         | N/A (EarlyExit) |         9167440 |    0.1091 us
+
+--- Perf Test: Meaningful Negative (utf8 | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Tests mismatch behavior on 100KB ASCII prose under UTF-8 case-folding.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 217 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    8087.63 MB/s |           82817 |   12.0748 us
+     MatchFirst         |    8052.45 MB/s |           82457 |   12.1275 us
+
+--- Perf Test: Case-Sensitive Prose (utf8 | Scalar) [100 Patterns | Text: 102400 Units] ---
+     Simulates 100KB ASCII prose under case-sensitive UTF-8.
+     Pattern Type: Prose Boundaries (*xxx*)
+     Compiled NFA: 210 States (4 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    2341.87 MB/s |           23981 |   41.7001 us
+     MatchFirst         | N/A (EarlyExit) |         9385735 |    0.1065 us
+
+--- Perf Test: Exact String (utf8 | Scalar) [10 Patterns | Text: 256 Units] ---
+     Simulates 256-byte ASCII Radix literal verification under UTF-8 case-folding.
+     Pattern Type: Exact Literal (Distinct, Radix)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    3373.41 MB/s |        13817499 |    0.0724 us
+     MatchFirst         |    3435.34 MB/s |        14071154 |    0.0711 us
+
+--- Perf Test: Cold Corpus Paths [1T] (utf8 | Scalar) [1000 Patterns] ---
+     Shuffled >LLC ASCII path parity check across 1,000 rules under UTF-8.
+     Pattern Type : File Paths (\Device\...)
+     Compiled NFA : 8335 States (131 Words | Path B)
+     Corpus       : 1048576 Entries (63 MB) | Avg Entry: 62.9 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     200.35 MB/s |         3339021 |    0.2995 us
+     MatchFirst         |     199.91 MB/s |         3331589 |    0.3002 us
+     MatchAll+Scratch   |     200.97 MB/s |         3349363 |    0.2986 us
+     MatchFirst+Scratch |     201.82 MB/s |         3363523 |    0.2973 us
+
+--- Perf Test: UTF-8 Non-ASCII Digraph [CI] (utf8 | Scalar) [1 Patterns | Text: 102354 Units] ---
+     Scans 100KB multi-byte Cyrillic/CJK/accented UTF-8 prose for '*allocation*' without stopping on non-ASCII bytes.
+     Pattern Type: UTF-8 Non-ASCII Prose (*allocation*)
+     Compiled NFA: 12 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    8110.06 MB/s |           83084 |   12.0360 us
+     MatchFirst         |    8133.67 MB/s |           83326 |   12.0010 us
+
+--- Perf Test: UTF-8 Non-ASCII Multi-Exit [CS] (utf8 | Scalar) [5 Patterns | Text: 102349 Units] ---
+     Scans 100KB multi-byte UTF-8 prose via 5-exit AsciiSetLut SIMD without stalling on non-ASCII bytes.
+     Pattern Type: UTF-8 Non-ASCII Multi-Exit (*alpha*..*omega*)
+     Compiled NFA: 30 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    1362.75 MB/s |           13962 |   71.6254 us
+     MatchFirst         |    1356.61 MB/s |           13899 |   71.9498 us
+
+--- Perf Test: UTF-8 Non-ASCII Exact Target [CS] (utf8 | Scalar) [1 Patterns | Text: 102350 Units] ---
+     Scans 100KB multi-byte UTF-8 prose with dense 0xE6 CJK decoys via 2-byte UTF-8 digraph SIMD.
+     Pattern Type: UTF-8 Non-ASCII CJK Digraph (*東京*)
+     Compiled NFA: 4 States (1 Words | Path A-16)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |    9207.51 MB/s |           94331 |   10.6010 us
+     MatchFirst         |    9231.49 MB/s |           94577 |   10.5734 us
+
+--- Perf Test: UTF-8 Realistic Paths [CI] (utf8 | Scalar) [1000 Patterns | Text: 58 Units] ---
+     Benchmarks 1,000 case-insensitive UTF-8 multi-byte file paths (Cyrillic/CJK/Latin-1/Emoji).
+     Pattern Type: UTF-8 File Paths (\Device\...)
+     Compiled NFA: 8090 States (127 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     143.40 MB/s |         2592509 |    0.3857 us
+     MatchFirst         |     145.14 MB/s |         2624044 |    0.3811 us
+     MatchAll+Scratch   |     145.93 MB/s |         2638199 |    0.3790 us
+     MatchFirst+Scratch |     146.61 MB/s |         2650544 |    0.3773 us
+
+--- Perf Test: UTF-8 Negative Paths [CI] (utf8 | Scalar) [1000 Patterns | Text: 52 Units] ---
+     Tests mismatch behavior on 1,000 case-insensitive UTF-8 file paths.
+     Pattern Type: UTF-8 File Paths (\Device\...)
+     Compiled NFA: 8090 States (127 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     164.00 MB/s |         3307076 |    0.3024 us
+     MatchFirst         |     162.33 MB/s |         3273343 |    0.3055 us
+     MatchAll+Scratch   |     164.06 MB/s |         3308190 |    0.3023 us
+     MatchFirst+Scratch |     162.68 MB/s |         3280435 |    0.3048 us
+
+--- Perf Test: UTF-8 Realistic Paths [CS] (utf8 | Scalar) [1000 Patterns | Text: 58 Units] ---
+     Benchmarks 1,000 case-sensitive UTF-8 multi-byte file paths.
+     Pattern Type: UTF-8 File Paths (\Device\...)
+     Compiled NFA: 8090 States (127 Words | Path B)
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Ops/sec         | Latency/Op     
+     ------------------------------------------------------------------------------------
+     MatchAll           |     155.14 MB/s |         2804740 |    0.3565 us
+     MatchFirst         |     153.53 MB/s |         2775617 |    0.3603 us
+     MatchAll+Scratch   |     154.36 MB/s |         2790718 |    0.3583 us
+     MatchFirst+Scratch |     148.58 MB/s |         2686145 |    0.3723 us
+
+--- Perf Test: Cold Corpus UTF-8 Paths [CI | 1T] (utf8 | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus across 1,000 multi-byte UTF-8 paths with mixed hits/misses.
+     Pattern Type : UTF-8 File Paths (\Device\...)
+     Compiled NFA : 8090 States (127 Words | Path B)
+     Corpus       : 1048576 Entries (57 MB) | Avg Entry: 56.1 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     147.51 MB/s |         2758288 |    0.3625 us
+     MatchFirst         |     147.49 MB/s |         2757917 |    0.3626 us
+     MatchAll+Scratch   |     148.82 MB/s |         2782763 |    0.3594 us
+     MatchFirst+Scratch |     148.82 MB/s |         2782863 |    0.3593 us
+
+--- Perf Test: Cold Corpus UTF-8 Paths [CI | MT] (utf8 | Scalar) [1000 Patterns] ---
+     Multi-threaded >LLC UTF-8 path scaling across physical P-cores.
+     Pattern Type : UTF-8 File Paths (\Device\...)
+     Compiled NFA : 8090 States (127 Words | Path B)
+     Corpus       : 1048576 Entries (57 MB) | Avg Entry: 56.1 Units
+     Execution    : 4 Threads | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     500.86 MB/s |         9365836 |    0.4271 us
+     MatchFirst         |     418.64 MB/s |         7828461 |    0.5110 us
+     MatchAll+Scratch   |     410.54 MB/s |         7677076 |    0.5210 us
+     MatchFirst+Scratch |     402.64 MB/s |         7529143 |    0.5313 us
+
+--- Perf Test: Cold Corpus UTF-8 Paths [CS | 1T] (utf8 | Scalar) [1000 Patterns] ---
+     Shuffled >LLC corpus exercising 1,000 case-sensitive multi-byte UTF-8 path rules.
+     Pattern Type : UTF-8 File Paths (\Device\...)
+     Compiled NFA : 8090 States (127 Words | Path B)
+     Corpus       : 1048576 Entries (57 MB) | Avg Entry: 56.1 Units
+     Execution    : 1 Thread | Hit Ratio: 12.5%
+     ------------------------------------------------------------------------------------
+     Engine Mode        | Throughput      | Agg Ops/sec     | Avg Call Latency
+     ------------------------------------------------------------------------------------
+     MatchAll           |     143.12 MB/s |         2676269 |    0.3737 us
+     MatchFirst         |     151.00 MB/s |         2823557 |    0.3542 us
+     MatchAll+Scratch   |     153.23 MB/s |         2865235 |    0.3490 us
+     MatchFirst+Scratch |     153.31 MB/s |         2866751 |    0.3488 us
+
+[+] ALL PERFORMANCE TESTS SUCCEEDED (89 passed)
+
+--- All Tests Finished (Total Passed: 89, Total Failed: 0) ---
+

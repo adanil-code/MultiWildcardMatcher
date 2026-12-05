@@ -1,0 +1,678 @@
+Usage: WildCardMatcherTest.exe [options]
+Options:
+  --type=char|wchar|utf8|both|all          Character/encoding suites to run (default: all)
+  --simd=auto|scalar|sse41|avx2|avx512|neon|all
+                                           SIMD backend selection or full host sweep (default: auto)
+  --mode=all|correctness|perf              Test phase selection (default: all)
+  --list-simd                              Display host CPU, P-core topology, and SIMD backends
+  --help, -h                               Show this help message
+
+Running WildcardNfa Test Suite.
+
+=========================================================================================
+                 CPU: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+                 SIMD: Active=AVX-512 | Requested=Auto | HostBest=AVX-512
+=========================================================================================
+
+=========================================================================================
+                         WILDCARDNFA TEST SUITE
+=========================================================================================
+
+--- Correctness Tests (wchar_t) ---
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Insensitivity Check (Match)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaUnicodeCaseFoldPolicy<wchar_t> (80 passed)
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Sensitivity Check (Mismatch)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaCaseSensitivePolicy<wchar_t> (80 passed)
+[+] PASS: Custom Functor Case Policy (Lowercase & Turkish Mapping)
+
+--- Unicode (wchar_t / char16_t / char32_t) Specific Correctness Tests ---
+[+] PASS: WChar [CS] BMP Latin-1 Exact Match
+[+] PASS: WChar [CS] BMP Latin-1 Case Mismatch
+[+] PASS: WChar [CI] BMP Latin-1 Case-Fold Match (cafe)
+[+] PASS: WChar [CI] BMP Latin-1 & U+00FF -> U+0178 Match
+[+] PASS: WChar [CS] Two '?' Match 2 CJK BMP Code Units
+[+] PASS: WChar [CS] Three '?' Reject 2 CJK BMP Code Units
+[+] PASS: WChar [CI] Fullwidth Latin (U+FF41 <-> U+FF21)
+[+] PASS: WChar [CS] Cyrillic Case Mismatch
+[+] PASS: WChar [CI] Cyrillic Case-Fold Match
+[+] PASS: WChar [CI] Greek Sigma Case-Fold Match
+[+] PASS: WChar [CodePointExpect] '?' Matches Supplementary Emoji U+1F600
+[+] PASS: WChar [CodePointExpect] '??' Does Not Split Supplementary Emoji U+1F600
+[+] PASS: WChar [CS] Deseret Plane 1 Case Mismatch
+[+] PASS: WChar [CodePointExpect] [CI] Deseret Plane 1 Case-Fold (U+10428 <-> U+10400)
+[+] PASS: WChar [CodePointExpect] [CI] SIMD Prefix With Plane 1 Deseret
+[+] PASS: WChar [CodePointExpect] Lone High Surrogate + '*' Must Not Split Surrogate Pair
+[+] PASS: WChar [CodePointExpect] '*' + Lone Low Surrogate Must Not Split Surrogate Pair
+[+] PASS: WChar [CodePointExpect] Lone High Surrogate + '?' Must Not Match Valid Pair
+[+] PASS: WChar [CI] Reversed Unpaired Surrogates Preserved Losslessly
+[+] PASS: WChar [CS] Reversed Unpaired Surrogates Count As 2 Code Points
+[+] PASS: WChar [CS] Truncated High Surrogate At EOF Safe
+[+] PASS: WChar [CI] Lone Surrogates Preserved Safely As Identity
+[+] PASS: char32_t [CS] '?' Matches U+1F600
+[+] PASS: char32_t [CS] '??' Rejects U+1F600
+[+] PASS: char16_t [CodePointExpect] '?' Matches U+1F600
+[+] PASS: char32_t [CI] SmpUpcaseTrie Deseret Match
+[+] PASS: char16_t [CodePointExpect] [CI] Deseret Match
+     [Info] WChar OS Case-Map Probes: Long-S(017F->S)=0, Dotless-i(0131->I)=0, FinalSigma(03C2->03A3)=0, Kelvin(212A->K)=0, SharpS(00DF==1E9E)=0
+[+] PASS: WChar [CI] NFC (U+00E9) Does Not Match NFD (e + U+0301)
+[+] PASS: WChar [CI] Long SIMD Root Prefix With Non-ASCII Tail (Match)
+[+] PASS: WChar [CI] Long SIMD Root Prefix With Non-ASCII Tail (Mismatch)
+[+] PASS: WChar [CI] Mid-Trie Radix Chain With Non-ASCII BMP
+[+] PASS: WChar [CI] Root '*' Digraph Non-ASCII 1st Char
+[+] PASS: WChar [CI] Root '*' Digraph Non-ASCII 2nd Char
+[+] PASS: WChar [CI] Root '*' Digraph Both Non-ASCII
+[+] PASS: WChar [CI] Root '*' Digraph Overlapping Non-ASCII
+[+] PASS: WChar [CI] Root '*' SingleExitWithNextLut With Non-ASCII
+[+] PASS: WChar [CI] DualBroadcast & Dynamic Steady-State With Non-ASCII
+[+] PASS: WChar [CS] Multi-Exit AsciiSetLut Skips Over Non-ASCII CJK
+[+] PASS: WChar [Turkish] Short Tail-Call, Radix, Dynamic, BMP & NFC Semantics
+[+] PASS: NfaAsciiCaseFoldPolicy<wchar_t> Rejection & Non-ASCII Input Safety
+[+] PASS: WChar [CI] Embedded NUL In Root '*' Broadcast (Match)
+[+] PASS: WChar [CI] Embedded NUL In Root '*' Broadcast (Mismatch)
+[+] PASS: WChar [CI] U+FFFF Noncharacter Preserved
+[+] PASS: WChar [Backslash] PathSegment Blocks '\\'
+[+] PASS: WChar [Slash] PathSegment Blocks '/'
+[+] PASS: WChar [Both] PathSegment Blocks '/' & '\\'
+[+] PASS: WChar [Both] Fullwidth Slashes (U+FF0F/U+FF3C) Allowed In PathSegment
+[=] SUITE PASS: Unicode (wchar_t / char16_t / char32_t) Specific Suite (47 passed)
+
+--- Correctness Tests (char) ---
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Sensitivity Check (Mismatch)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaCaseSensitivePolicy<char> (80 passed)
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Insensitivity Check (Match)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaAsciiCaseFoldPolicy<char> (80 passed)
+[+] PASS: NfaAsciiCaseFoldPolicy Non-ASCII & Null Parameter Rejection
+
+--- Correctness Tests (UTF-8) ---
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Sensitivity Check (Mismatch)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaUtf8CaseSensitivePolicy<char> (80 passed)
+[+] PASS: Exact Literal Match
+[+] PASS: Wildcard Prefix Match
+[+] PASS: Wildcard Suffix Match
+[+] PASS: Wildcard Middle Match
+[+] PASS: Single Any (?) Match
+[+] PASS: Single Any (?) Mismatch on Length
+[+] PASS: Single Any (?) Middle
+[+] PASS: Case Insensitivity Check (Match)
+[+] PASS: Wildcard Default Scope (Allows Path Segment)
+[+] PASS: Wildcard Path Segment Scope (Blocks Path Segment)
+[+] PASS: Mixed-Case Exact Match
+[+] PASS: Exact String Check (Match)
+[+] PASS: Exact String Check (Mismatch)
+[+] PASS: Boundary Transformation ('a' and 'z')
+[+] PASS: Adjacent Exclusion ('`' and '{')
+[+] PASS: Full Block Transformation
+[+] PASS: Full Block Exclusion
+[+] PASS: Zero-Length Exact Match
+[+] PASS: Zero-Length Wildcard Match
+[+] PASS: Zero-Length Pattern Mismatch
+[+] PASS: Suffix Wildcard on Single Char
+[+] PASS: Boundary Wildcard Match
+[+] PASS: Boundary Wildcard Mismatch
+[+] PASS: Too Many Wildcards (?)
+[+] PASS: Too Few Wildcards (?)
+[+] PASS: Alternating Wildcards (?)
+[+] PASS: Redundant Asterisks (*)
+[+] PASS: Scattered Asterisks (*)
+[+] PASS: Strict Path Wildcard Multiple Slashes (Path Segment Scope)
+[+] PASS: Path Wildcard Multiple Slashes (Default Scope)
+[+] PASS: Escape Character (Escaped *)
+[+] PASS: Escape Character (Escaped ?)
+[+] PASS: Escape Character (Escaped |)
+[+] PASS: Escape Character (Mismatch on Escaped)
+[+] PASS: Escape Character (Literal mismatch against wildcard)
+[+] PASS: Escape Character (Dangling Escape)
+[+] PASS: Escape Character (Unrecognized Escape acts as literal)
+[+] PASS: Escape Character (Consecutive Interleaved Escapes)
+[+] PASS: Escape Character (Escaped Wildcard Case Policy)
+[+] PASS: Escape Character (Escaped | + Live * Zero-Length)
+[+] PASS: Escape Character (Escaped | + Live * Multi-Char)
+[+] PASS: Escape Character (Escaped | + Live * Rejects Missing |)
+[+] PASS: Escape Character (Escaped | + Live ? Match)
+[+] PASS: Escape Character (Escaped | + Live ? Rejects Empty)
+[+] PASS: Escape Character (Standalone Dangling |)
+[+] PASS: Escape Character (Standalone | Rejects Empty)
+[+] PASS: Escape Character (Escaped || + Dangling |)
+[+] PASS: Escape Character (Double Escaped ||||)
+[+] PASS: Escape Character (Double Escaped |||| Rejects 3 Pipes)
+[+] PASS: Escape Character (Live * + Escaped * Match)
+[+] PASS: Escape Character (Live * + Escaped * Does Not Collapse)
+[+] PASS: Escape Character (Escaped * + Live * Match)
+[+] PASS: Escape Character (Escaped * + Live * Rejects Missing *)
+[+] PASS: Escape Character (Consecutive Escaped Stars)
+[+] PASS: Escape Character (Consecutive Escaped Stars Rejects Single)
+[+] PASS: Mixed Wildcards (*?) Match
+[+] PASS: Mixed Wildcards (*?) Length Mismatch
+[+] PASS: Mixed Wildcards (?*) Match
+[+] PASS: Single Any (?) against Empty String
+[+] PASS: Scope Path Segment blocks Single Any (?)
+[+] PASS: Wildcard Path Segment Scope (Matches Single Segment)
+[+] PASS: Wildcard Path Segment Scope (Matches Empty Segment)
+[+] PASS: Strict Path Wildcard Single Slash (Path Segment Scope)
+[+] PASS: Scope Path Segment Allows Non-Separator Single Any (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (?)
+[+] PASS: Native Path Segment Allows Non-Native Separator (*)
+[+] PASS: Length Bounds Fast-Fail
+[+] PASS: SWAR Unaligned Tail Check (Match)
+[+] PASS: SWAR Unaligned Tail Check (Mismatch)
+[+] PASS: 65-Char Prefix Boundary Match (AVX-512 Tail + 1)
+[+] PASS: 65-Char Prefix Boundary Mismatch (Tail Loop Rejection)
+[+] PASS: Prefix/Tail Overlap: Under-Length Fast-Fail
+[+] PASS: Prefix/Tail Overlap: Boundary Minimal Match
+[+] PASS: Prefix/Tail Overlap: Full Match
+[+] PASS: Empty Engine Fast-Fail
+[+] PASS: Engine Clear Lifecycle
+[+] PASS: Multi-Pattern MatchAll & MatchFirst Overlap
+[+] PASS: MatchAll Successfully Resolved Several Overlapping Patterns
+[+] PASS: FIFO Duplicate Pattern Collision Chain Order Preserved
+[+] PASS: SIMD Boundary Progression & Multi-Exit Root '*' LUT Skip
+[=] SUITE PASS: NfaUtf8CaseFoldPolicy<char> (80 passed)
+
+--- UTF-8 Specific Correctness Tests (Windows & macOS/Linux) ---
+[+] PASS: UTF-8 [CS] 2-Byte Latin-1 Exact Match
+[+] PASS: UTF-8 [CS] 2-Byte Latin-1 Case Mismatch
+[+] PASS: UTF-8 [CI] 2-Byte Latin-1 Case-Fold Match (cafe)
+[+] PASS: UTF-8 [CI] 2-Byte Latin-1 Case-Fold Match (munchen_n)
+[+] PASS: UTF-8 [CS] '?' Matches Single 2-Byte Code Point
+[+] PASS: UTF-8 [CS] '??' Does Not Split 2-Byte Code Point
+[+] PASS: UTF-8 [CS] 2-Byte Cyrillic Exact Match
+[+] PASS: UTF-8 [CS] 2-Byte Cyrillic Case Mismatch
+[+] PASS: UTF-8 [CS] Six '?' Match 6 Cyrillic Code Points (12 Bytes)
+[+] PASS: UTF-8 [CI] 2-Byte Cyrillic Case-Fold Match
+[+] PASS: UTF-8 [CI] Greek Sigma Case-Fold Match
+[+] PASS: UTF-8 [CS] Two '?' Match 2 CJK 3-Byte Code Points
+[+] PASS: UTF-8 [CS] Three '?' Reject 2 CJK 3-Byte Code Points
+[+] PASS: UTF-8 [CI] '?' Matches 3-Byte Euro Sign
+[+] PASS: UTF-8 [CI] Wildcard Surrounding 3-Byte CJK
+[+] PASS: UTF-8 [CS] '?' Matches Single 4-Byte Emoji
+[+] PASS: UTF-8 [CS] Four '?' Reject Single 4-Byte Emoji
+[+] PASS: UTF-8 [CS] Mixed 1B+2B+3B+4B Matches Four '?'
+[+] PASS: UTF-8 [CS] Mixed 1B+2B+3B+4B Rejects Five '?'
+[+] PASS: UTF-8 [CI] Wildcard Bridges 4-Byte Emoji
+[+] PASS: UTF-8 [CS] 4-Byte Deseret Case Mismatch
+[+] PASS: UTF-8 [CI] 4-Byte Supplementary Deseret Case-Fold Match
+[+] PASS: UTF-8 [Custom CI] 2-Byte Long-S Folds To 1-Byte ASCII 'S'
+[+] PASS: UTF-8 [Custom CI] 3-Byte U+2C65 Folds To 2-Byte U+023A
+[+] PASS: UTF-8 [Custom CI] Long SIMD Prefix Fallback With 2-Byte Long-S -> 'S'
+[+] PASS: UTF-8 [Custom CI] Mid-Trie Radix Chain With 2-Byte Long-S -> 'S'
+[+] PASS: UTF-8 [Custom CI] Root '*' Dual-Broadcast Stops At 2-Byte Long-S
+[+] PASS: UTF-8 [Custom CI] Root '*' Multi-Exit LUT Stops At 2-Byte Long-S
+[+] PASS: UTF-8 [CI] SkipToNonAscii SIMD/SWAR Lands On 2-Byte Accent
+[+] PASS: UTF-8 Windows Path [Backslash] Default Scope
+[+] PASS: UTF-8 Windows Path [Backslash] PathSegment Blocks '\\'
+[+] PASS: UTF-8 POSIX Path [Slash] Default Scope
+[+] PASS: UTF-8 POSIX Path [Slash] PathSegment Blocks '/'
+[+] PASS: UTF-8 Mixed Path [Both] PathSegment Blocks '/' & '\\'
+[+] PASS: UTF-8 Native Mode (Windows) Blocks '\\'
+[+] PASS: UTF-8 Native Mode (Windows) Allows '/' In PathSegment
+[+] PASS: UTF-8 Malformed Raw 0xFF Exact Sentinel Match
+[+] PASS: UTF-8 Malformed 0xFF Does Not Collide With U+FFFD
+[+] PASS: UTF-8 [CI] Malformed Trail Byte 0x80 Preserved
+[+] PASS: UTF-8 Rejects Overlong 2-Byte '/' (C0 AF)
+[+] PASS: UTF-8 Overlong Sequence Emits 2 Sentinel Units
+[+] PASS: UTF-8 Rejects Surrogate U+D800 As Single Code Point
+[+] PASS: UTF-8 Surrogate U+D800 Emits 3 Sentinel Units
+[+] PASS: UTF-8 Rejects > U+10FFFF As Single Code Point
+[+] PASS: UTF-8 > U+10FFFF Emits 4 Sentinel Units
+[+] PASS: UTF-8 Truncated Multi-Byte Sequence At EOF Safe
+[+] PASS: UTF-8 Truncated Multi-Byte Sequence Not Single '?'
+[+] PASS: UTF-8 Embedded NUL Byte With Multi-Byte Code Point
+[+] PASS: C++20 char8_t UTF-8 Case-Insensitive Match
+[=] SUITE PASS: UTF-8 Specific & Multi-Byte Suite (49 passed)
+
+--- NFA Structural, Radix, Partitioning, Path C, ScratchPool & SIMD Parity Tests ---
+[+] PASS: Radix Edge Case: Empty Pattern + Truncated Inputs (7 States)
+[+] PASS: Radix Edge Case: Nested/Prefix Overlap & Trailing '*' Early-Exit (15 States)
+[+] PASS: Radix Edge Case: Multi-Word endNode Overflow Targets (155 States)
+[+] PASS: Built-In Turkish Case-Fold Policies (wchar_t & UTF-8 Radix/Star)
+[+] PASS: Leading-'?' Stripping: 10,000 Literals + '?Guard' Collapses To Path B Radix
+[+] PASS: Anchored / Leading-'*' Partitioning: 10,000 Literals + '*Guard' Stays Path B Radix
+[+] PASS: Triple-Mixed Partitioning & Truncated MatchAll
+[+] PASS: Leading-'?' PathSegment vs Default Scope Isolation at k == 1
+[+] PASS: Leading-'?' Permanent-'*' Start-Offset Isolation
+[+] PASS: Leading-'?' Mixed UTF-8 4-Byte Emoji Code-Point Boundary
+[+] PASS: Leading-'?' Mixed UTF-16/UTF-32 Supplementary Code-Point Boundary
+[+] PASS: Uniform Leading-'?' Shared Root Prefix & Radix Compression
+[+] PASS: Uniform Leading-'?' With Root '*' Steady-State Digraph
+[+] PASS: Mid-Trie Sole-Child '?' Radix Compression Continuation
+[+] PASS: Permanent-Star Exit Subsumption & Branch Preservation
+[+] PASS: Path B (> 64 State Words) Multi-Threaded SuperMask Stress
+[+] PASS: Path C Tier Boundary Parity (262,144 vs 262,145 States)
+[+] PASS: Path C Word-0 Steady-State Skip Guard (currentSuperMask[0])
+[+] PASS: Path C (> 4,096 State Words) Multi-Threaded HyperMask Stress
+[+] PASS: Path C Max Capacity (4,194,304 States / Word 0xFFFF Transition)
+[+] PASS: Path C Max Capacity (4.19M-Char Mid-Trie Literal Run)
+[+] PASS: Path C Capacity Cap Rejection (4,194,305 States)
+[+] PASS: ScratchPool Trim & Introspection Safety (Uncompiled & Path A)
+[+] PASS: ScratchPool Cold Burst, Concurrent Trim & Churn (Path B < 128 KiB)
+[+] PASS: ScratchPool Cold Burst, Concurrent Trim & Churn (Path C >= 128 KiB)
+[+] PASS: WildcardNfaScratch Cross-Tier Reuse (Path A/B/C) & Move Lifecycle
+[+] PASS: ScratchPool Same-Thread Recursive Re-Entrancy
+[+] PASS: WildcardNfaScratch Same-Thread Recursive Re-Entrancy & m_inUse Guards
+[+] PASS: Differential Fuzz Oracle: 150 Random ASCII (CS/CI) Multi-Pattern Engines
+[+] PASS: Differential Fuzz Oracle: 80 Random Multi-Byte UTF-8 CI Multi-Pattern Engines
+[+] PASS: UTF-16 SIMD/SWAR Boundaries: Straddling Surrogate Pairs & Lone-Surrogate Exits
+[+] PASS: UTF-8 [CS] SIMD Skippers: Multi-Byte Case 0/1A/2, 4B Decoys & Malformed Exits
+[+] PASS: UTF-8 [CI] StopOnNonAscii Precision: Digraph Char-2, NextLut & Straddling CJK
+[+] PASS: Type Traits: Over-Aligned TContext (alignas(64)) In Path B
+[+] PASS: Type Traits: Non-Default-Constructible TContext & Move-Only TPolicy
+[+] PASS: API Lifecycle: Post-Compile Invalidation, Null/Invalid Args & SimdMode Clamping
+[+] PASS: Tier Boundaries: Path A-16 (1024) / Path A-64 (1025..4096) / Path B (4097)
+[+] PASS: Leading-'?' Boundaries: k=63/64, 8/9 Distinct Starts & Post-Strip Root Prefix
+[+] PASS: VM Dynamic Word-0 (SwarFilter '?', Absorbing) & ReDoS Immunity
+[+] PASS: Custom Policy Matrix: UTF-16 + IsAsciiStandardFold=true (Supp -> ASCII)
+[+] PASS: Custom Policy Matrix: 8-Bit Non-UTF-8 + IsAsciiStandardFold=true (Win-1252)
+[+] PASS: Custom Policy Matrix: UTF-8 + IsAsciiStandardFold=false (Non-Standard ASCII Fold)
+[+] PASS: PathSegment: Symmetric Mode Matrix (Native/Backslash/Slash/Both, '*' & '?')
+[+] PASS: PathSegment: Trailing '*' Non-Permanent Early-Exit Guard (MatchFirst & MatchAll)
+[+] PASS: PathSegment: Long (>= 64-Unit) Leading/Mid '*' SIMD Non-Skip Guard Across ISAs
+[+] PASS: PathSegment: Mixed Default + PathSegment Trie Separation & Post-Separator Restart
+[+] PASS: PathSegment: Leading-'?' Stripping (Uniform '?*', Multi-k & Custom Policy Fallback)
+[+] PASS: PathSegment: Path B (> 64 State Words) SuperMask Enforcement
+[+] PASS: Escape '|': Leading Escaped Wildcards Stay Anchored Under Partitioning
+[+] PASS: Escape '|': Leading-'?' Stripping Followed By Escaped Syntax
+[+] PASS: Escape '|': Long (>= 64-Unit) Prefix, Radix & Root '*' SIMD Skippers Across ISAs
+[+] PASS: Escape '|': Overlapping Escaped vs Unescaped Trie Separation (MatchAll)
+[+] PASS: Escape '|': UTF-8 Multi-Byte Adjacency & PathSegment Interaction
+[+] PASS: Cross-Backend SIMD Parity (Scalar vs Host SIMD ISAs)
+[=] SUITE PASS: NFA Structural, Radix, Partitioning, Path C, ScratchPool, MinMatchLength & SIMD Parity Suite (54 passed)
+
+[+] ALL CORRECTNESS TESTS SUCCEEDED (632 passed)
+
+--- All Tests Finished (Total Passed: 632, Total Failed: 0) ---
+
